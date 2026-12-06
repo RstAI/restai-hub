@@ -1,8 +1,10 @@
-# TD NFL PREDICTOR 2026 — HIGH-ODDS EDGE HUNTER v2.0
+# TD NFL PREDICTOR 2026 — HIGH-ODDS EDGE HUNTER v2.1
 
 Modelo cuantitativo de Anytime Touchdown Props (ATD)
 
 > Cambios clave frente a v1: probabilidad calculada con un modelo explícito (team TDs × TD share → Poisson) en lugar de un "score" cualitativo; quitar el margen (devig) de forma concreta; mezclar modelo y mercado para no sobreestimar la ventaja; umbrales de EV según el rango de cuota; staking con Kelly fraccional; CLV y calibración como métricas principales; reglas de liquidación y de datos faltantes explícitas. Se elimina el objetivo del "75 %", que en ATD casi nunca existe y contradecía la búsqueda de cuotas altas.
+
+> **v2.1 (tras la semana 13):** el modelo era demasiado estricto, porque castigaba la ventaja tres veces (margen + mezcla con el mercado + umbral alto) y no usaba el historial de TDs del jugador. Cambios: historial de TDs con peso limitado (§3.5b), más peso al modelo en la mezcla (§6.3), descuento por margen menor (§6.2), umbrales de EV más bajos (§6.5) y una salida de **máximo 2 jugadores por partido** ordenados por probabilidad (§9). El diagnóstico completo está en el Anexo A.
 
 ---
 
@@ -128,6 +130,16 @@ P_modelo = 1 − e^(−λ)
 ```
 (Poisson: P(≥1 TD)).
 
+### 3.5b Historial de TDs (v2.1)
+
+Las oportunidades siguen siendo la base, pero el historial real del jugador aporta información (por ejemplo, un TE que anota en 6 de 11 partidos). Se mezcla con un peso limitado:
+```
+peso = 0.30 · min(1, partidos / 10)
+λ_final = (1 − peso) · λ_oportunidades + peso · (TDs de la temporada / partidos)
+```
+- Con menos de 4 partidos en el rol actual no se usa.
+- No se usan rachas recientes (últimas 2–3 semanas), solo la temporada completa.
+
 ---
 
 ## 4. INJURY & OPPORTUNITY ENGINE
@@ -167,7 +179,7 @@ Los mercados ATD tienen un margen alto (frecuentemente 20–40 % sumando todos l
 
 1. **Si hay mercado de dos lados (Sí/No):** devig multiplicativo o, mejor, método de potencia (power) entre ambos lados.
 2. **Si solo hay "Sí":** estima el margen sumando la probabilidad implícita de todos los jugadores de un equipo y comparándola con la suma esperada `Σ P_modelo` del equipo; reparte el exceso con el **método de potencia** (`P_justa_i = P_impl_i^k`, con `k > 1` elegido para que la suma cuadre), que quita proporcionalmente más margen a las cuotas largas.
-3. Si no es posible estimarlo, usa un descuento conservador por defecto: **−8 % relativo** para cuotas cortas (< +150), **−12 %** para +150 a +400, **−18 %** para > +400.
+3. Si no es posible estimarlo, usa un descuento por defecto: **−5 % relativo** para cuotas cortas (≤ +150), **−9 %** para +151 a +400, **−14 %** para > +400 (v2.1; antes 8/12/18 %, que era excesivo para jugadores con cuota corta).
 
 ### 6.3 Mezcla modelo–mercado
 
@@ -175,7 +187,7 @@ Nuestro modelo tiene error. La probabilidad final de trabajo es:
 ```
 P_final = w · P_modelo + (1 − w) · P_mercado_sin_margen
 ```
-- `w = 0.50` por defecto; `w = 0.35` si los datos del jugador son escasos o hay cambio de rol; `w = 0.60` solo si el historial de CLV del modelo es positivo en una muestra ≥ 200 apuestas.
+- `w = 0.65` por defecto; `w = 0.45` si los datos del jugador son escasos o hay cambio de rol; `w = 0.75` solo si el historial de CLV del modelo es positivo en una muestra ≥ 200 apuestas (v2.1; antes 0.50/0.35/0.60).
 
 ### 6.4 Valor esperado y precio mínimo
 ```
@@ -191,10 +203,10 @@ Cuanto más larga la cuota, mayor el error del modelo y la varianza; se exige m�
 
 | Cuota disponible | EV mínimo |
 |---|---|
-| ≤ +150 | +4 % |
-| +151 a +300 | +6 % |
-| +301 a +600 | +10 % |
-| > +600 | +15 % (y máximo 0.25 u) |
+| ≤ +150 | +3 % |
+| +151 a +300 | +5 % |
+| +301 a +600 | +8 % |
+| > +600 | +12 % (y máximo 0.25 u) |
 
 ### 6.6 Line shopping y movimiento
 
@@ -251,43 +263,34 @@ Máximo **6 selecciones** por jornada completa. Si hay más candidatos, quédate
 
 ---
 
-## 9. FORMATO DE SALIDA (por partido, fácil de leer)
+## 9. FORMATO DE SALIDA (v2.1: máximo 2 jugadores por partido)
 
-La salida se organiza **por partido**, en orden de kickoff. Cada jugador analizado lleva una etiqueta clara. Las probabilidades no se muestran por defecto (usa **"modo detallado"** para verlas).
+### 9.1 Regla de selección por partido
+1. Calcula `P_final` de todos los jugadores relevantes del partido.
+2. Muestra **solo los 2 con mayor `P_final`** (mayor probabilidad de anotar).
+3. A cada uno ponle su etiqueta de valor:
+   - ✅ **APUESTA**: EV ≥ mínimo de su rango (§6.5).
+   - 🟡 **CERCA**: EV entre −5 % y el mínimo. Apostar solo a la cuota mínima o mejor.
+   - ❌ **PRECIO CORTO**: probable que anote, pero la cuota paga menos de lo que vale.
+4. Marca con ⭐ la **mejor opción del partido**: el jugador ✅ con mayor EV. Si ninguno es ✅, el 🟡 con mayor EV. Si los dos son ❌, el partido es **NO BET**.
+5. **Excepción:** si existe un ✅ APUESTA fuera del top 2 (por ejemplo, un TE a +575), se añade como tercera línea marcada "💎 valor fuera del top 2".
 
-### 9.1 Resumen arriba (3 líneas máximo)
+### 9.2 Formato
 ```
-SEMANA X — Apuestas: N  |  Exposición: Z u  |  Cerca: M jugadores
+SEMANA X — Apuestas ✅: N · Exposición: Z u
+
+### A @ B — día hh:mm ET
+| | Jugador | Prob. | Cuota | Mínima | Valor |
+|---|---|---|---|---|---|
+| ⭐ | Jugador 1 (EQ) | 48 % | +115 (book) | +105 | ✅ APUESTA · 0.5 u |
+|   | Jugador 2 (EQ) | 62 % | −200 | −170 | ❌ PRECIO CORTO |
 ```
+- Si el partido ya empezó: **🔒 CERRADO**, sin cambios.
+- Al final: lista de compra (✅ y 🟡 con su cuota mínima), pendientes de lesiones y exposición total.
 
-### 9.2 Etiquetas
-| Etiqueta | Significado | Qué hacer |
-|---|---|---|
-| ✅ **APUESTA** | EV ≥ mínimo de su rango | Apostar el stake indicado si la cuota es ≥ la mínima |
-| 🟡 **CERCA** | Falta poco (EV entre −5 % y el mínimo) | Apostar **solo** si encuentras la cuota mínima o mejor |
-| ❌ **NO** | Precio muy corto o sin rol suficiente | No apostar |
+**Importante:** "mayor probabilidad" no significa "mejor apuesta". En la prueba de la semana 13, apostar 1 u a los 2 más probables de cada partido de la 1 PM dio 6/14 aciertos y **−3.6 u** (ROI −26 %), porque los favoritos pagan poco. Por eso la columna "Valor" decide si se apuesta, y la probabilidad solo decide a quién se muestra.
 
-### 9.3 Bloque por partido
-```
-### Equipo A @ Equipo B — día hh:mm ET  ·  Total implícito A xx / B xx
-Lesiones clave: (1 línea)
-
-| Jugador | Cuota (book) | Cuota mínima | Veredicto | Motivo (1 frase) |
-|---|---|---|---|---|
-| Jugador 1 (EQ) | +XXX (BetMGM) | +YYY | ✅ APUESTA · 0.5 u | ... |
-| Jugador 2 (EQ) | +XXX | +YYY | 🟡 CERCA | ... |
-| Jugador 3 (EQ) | −XXX | −YYY | ❌ NO | ... |
-```
-- Mostrar en cada partido como máximo **4 jugadores**: todos los ✅, todos los 🟡 y los ❌ más relevantes (los favoritos del mercado).
-- Si el partido no tiene ✅ ni 🟡, una sola línea: `### A @ B — NO BET (motivo)`.
-- Si el partido ya empezó, marcarlo **🔒 CERRADO** y no cambiar nada.
-
-### 9.4 Al final
-1. **Lista de compra:** todos los ✅ y 🟡 con su cuota mínima, en una sola tabla (para comparar en otros sportsbooks).
-2. **Pendientes:** lesiones/inactivos que pueden cambiar la tarjeta.
-3. **Exposición total** en unidades.
-
-**Modo detallado** añade por jugador: TD_equipo, share_rush/share_rec, λ, P_modelo, P_mercado sin margen, P_final, EV, f_Kelly.
+**Modo detallado** añade por jugador: TD_equipo, shares, λ, P_modelo, P_mercado sin margen, P_final, EV, f_Kelly.
 
 ---
 
@@ -351,3 +354,23 @@ Cuando el usuario diga **«Ejecuta el modelo»** (indicando fecha/semana):
 ## 13. JUEGO RESPONSABLE
 
 El modelo estima probabilidades; no garantiza resultados. Incluso con EV positivo, rachas de 10–20 fallos seguidos son normales en cuotas largas. Apostar solo con un bankroll destinado a ello y respetar los límites de stake.
+
+
+---
+
+## ANEXO A — Evaluación tras la semana 13 (6 dic 2026)
+
+**Hecho:** 5 jugadores marcados como "cerca" en los partidos de la 1 PM (Kittle, Irving, Singletary, Rodriguez y Chase). 3 anotaron y ninguno se había marcado como apuesta.
+
+**Diagnóstico por filtro:**
+| Filtro | Problema | Corrección v2.1 |
+|---|---|---|
+| Margen por defecto (§6.2) | Quitaba 8–18 % a la probabilidad del mercado, demasiado para favoritos | 5/9/14 % |
+| Mezcla con el mercado (§6.3) | Con w = 0.50, la mitad de la probabilidad venía de un mercado que por definición tiene EV negativo. Hacía falta superar al mercado en unos 8–10 puntos | w = 0.65 |
+| Umbral de EV (§6.5) | 4/6/10/15 % encima de lo anterior: triple penalización | 3/5/8/12 % |
+| Participación del jugador (§3.3) | Se ignoraban por completo los TDs reales. Kittle anotó en 6 de 11 partidos y el modelo le daba un 39 % | Historial con peso 0.30 (§3.5b) |
+| Un solo sportsbook | Sin comparar precios, se pierde la mayor fuente de valor en cuotas largas | Pendiente: añadir DraftKings, FanDuel y Caesars |
+
+**Lo que NO se cambió:** seleccionar solo por probabilidad. La prueba de "los 2 más probables por partido" perdió 3.6 u en 14 apuestas.
+
+**Advertencia de sobreajuste:** estos cambios se validaron con el mismo domingo que los motivó. Se revisan con el tracking sombra tras ≥ 50 registros (§11).

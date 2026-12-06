@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Calculadora del TD NFL Predictor v2 (ver MODELO_v2.md, secciones 3, 6 y 7).
+"""Calculadora del TD NFL Predictor v2.1 (ver MODELO_v2.md, secciones 3, 6 y 7).
 
 Ejemplo:
   python3 td_calc.py --team-total 24.5 --rush-rate 0.45 \
@@ -11,7 +11,7 @@ import math
 
 TD_PER_POINT = 0.115
 PRIOR_K = {"rz_carries": 15, "rz_targets": 20}
-W_BY_QUALITY = {"escasa": 0.35, "normal": 0.50, "probada": 0.60}
+W_BY_QUALITY = {"escasa": 0.45, "normal": 0.65, "probada": 0.75}
 
 
 def american_to_decimal(a: float) -> float:
@@ -31,12 +31,12 @@ def implied(a: float) -> float:
 def default_devig(a: float) -> float:
     """Descuento conservador por defecto (§6.2.3) cuando no se puede estimar el margen."""
     p = implied(a)
-    cut = 0.08 if a <= 150 else 0.12 if a <= 400 else 0.18
+    cut = 0.05 if a <= 150 else 0.09 if a <= 400 else 0.14
     return p * (1 - cut)
 
 
 def min_ev(a: float) -> float:
-    return 0.04 if a <= 150 else 0.06 if a <= 300 else 0.10 if a <= 600 else 0.15
+    return 0.03 if a <= 150 else 0.05 if a <= 300 else 0.08 if a <= 600 else 0.12
 
 
 def shrink(observed: float, n: float, prior: float, k: float) -> float:
@@ -58,12 +58,17 @@ def main() -> None:
     ap.add_argument("--odds", type=float, required=True, help="mejor cuota americana, p. ej. 180 o -120")
     ap.add_argument("--fair-market", type=float, help="P de mercado sin margen, si ya la calculaste")
     ap.add_argument("--data-quality", choices=W_BY_QUALITY, default="normal")
+    ap.add_argument("--td-hist", help="TDs/partidos de la temporada, p. ej. 8/11 (§3.5b)")
     ap.add_argument("--bankroll-units", type=float, default=100)
     a = ap.parse_args()
 
     td_team = a.team_total * TD_PER_POINT
     lam = (td_team * a.rush_rate * a.rush_share * clamp(a.adj_rush, 0.75, 1.30)
            + td_team * (1 - a.rush_rate) * a.rec_share * clamp(a.adj_rec, 0.75, 1.30))
+    if a.td_hist:
+        tds, games = (float(x) for x in a.td_hist.split("/"))
+        weight = 0.30 * min(1.0, games / 10)
+        lam = (1 - weight) * lam + weight * (tds / games)
     p_model = 1 - math.exp(-lam)
     p_mkt = a.fair_market if a.fair_market is not None else default_devig(a.odds)
     w = W_BY_QUALITY[a.data_quality]
