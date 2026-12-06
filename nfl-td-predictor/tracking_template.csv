@@ -1,1 +1,1 @@
-fecha,semana,jugador,equipo,rival,posicion,book,cuota_pick,hora_pick,cuota_cierre,P_modelo,P_final,EV,stake_u,resultado,unidades,CLV,tipo_edge,notas
+fecha,semana,jugador,equipo,rival,posicion,tipo,book,cuota_pick,hora_pick,cuota_cierre,cuota_minima,P_modelo,P_final,EV,stake_u,resultado,unidades,unidades_sombra_1u,CLV,tipo_edge,notas

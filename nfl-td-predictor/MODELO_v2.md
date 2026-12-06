@@ -251,30 +251,43 @@ Máximo **6 selecciones** por jornada completa. Si hay más candidatos, quédate
 
 ---
 
-## 9. FORMATO DE SALIDA
+## 9. FORMATO DE SALIDA (por partido, fácil de leer)
 
-Solo jugadores que superen el filtro. Sin tiers, sin relleno con jugadores populares. Las probabilidades no se muestran por defecto (usa **"modo detallado"** para verlas).
+La salida se organiza **por partido**, en orden de kickoff. Cada jugador analizado lleva una etiqueta clara. Las probabilidades no se muestran por defecto (usa **"modo detallado"** para verlas).
 
+### 9.1 Resumen arriba (3 líneas máximo)
 ```
-Jugador — Equipo vs. Rival  (fecha, hora de kickoff)
-• Mercado: Anytime TD
-• Mejor cuota: +XXX (Sportsbook, hh:mm)
-• Cuota mínima para apostar: +YYY   → si la cuota cae por debajo: PASS
-• Stake sugerido: Z u   | Confianza de datos: A/B
-• Por qué califica: (1 frase: la fuente principal del edge)
-• Matchup / esquema: (1 frase)
-• Volumen: (cifras concretas: snaps, carries/targets en RZ, inside-10/inside-5)
-• Pendiente: (lesión/inactivo por confirmar, si aplica)
+SEMANA X — Apuestas: N  |  Exposición: Z u  |  Cerca: M jugadores
 ```
 
-**Modo detallado** añade: TD_equipo, share_rush/share_rec, λ, P_modelo, P_mercado sin margen, P_final, EV, f_Kelly.
+### 9.2 Etiquetas
+| Etiqueta | Significado | Qué hacer |
+|---|---|---|
+| ✅ **APUESTA** | EV ≥ mínimo de su rango | Apostar el stake indicado si la cuota es ≥ la mínima |
+| 🟡 **CERCA** | Falta poco (EV entre −5 % y el mínimo) | Apostar **solo** si encuentras la cuota mínima o mejor |
+| ❌ **NO** | Precio muy corto o sin rol suficiente | No apostar |
 
-Al final:
-1. **Mejores oportunidades de High EV** (orden por EV).
-2. **Cerca, pero no califican** (y qué precio los haría calificar).
-3. **Lesiones / inactivos pendientes** que pueden cambiar la tarjeta.
-4. **Partidos sin oportunidades** (NO BET).
-5. Exposición total en unidades.
+### 9.3 Bloque por partido
+```
+### Equipo A @ Equipo B — día hh:mm ET  ·  Total implícito A xx / B xx
+Lesiones clave: (1 línea)
+
+| Jugador | Cuota (book) | Cuota mínima | Veredicto | Motivo (1 frase) |
+|---|---|---|---|---|
+| Jugador 1 (EQ) | +XXX (BetMGM) | +YYY | ✅ APUESTA · 0.5 u | ... |
+| Jugador 2 (EQ) | +XXX | +YYY | 🟡 CERCA | ... |
+| Jugador 3 (EQ) | −XXX | −YYY | ❌ NO | ... |
+```
+- Mostrar en cada partido como máximo **4 jugadores**: todos los ✅, todos los 🟡 y los ❌ más relevantes (los favoritos del mercado).
+- Si el partido no tiene ✅ ni 🟡, una sola línea: `### A @ B — NO BET (motivo)`.
+- Si el partido ya empezó, marcarlo **🔒 CERRADO** y no cambiar nada.
+
+### 9.4 Al final
+1. **Lista de compra:** todos los ✅ y 🟡 con su cuota mínima, en una sola tabla (para comparar en otros sportsbooks).
+2. **Pendientes:** lesiones/inactivos que pueden cambiar la tarjeta.
+3. **Exposición total** en unidades.
+
+**Modo detallado** añade por jugador: TD_equipo, share_rush/share_rec, λ, P_modelo, P_mercado sin margen, P_final, EV, f_Kelly.
 
 ---
 
@@ -293,6 +306,12 @@ Al final:
 Registrar por selección (ver `tracking_template.csv`):
 
 `fecha, semana, jugador, equipo, rival, posición, book, cuota_pick, hora_pick, cuota_cierre, P_modelo, P_final, EV, stake, resultado(HIT/MISS/VOID), unidades, CLV`
+
+### Tracking "sombra" de los 🟡 CERCA
+Registrar también todos los 🟡 (con `tipo = sombra`, stake 0) y calcular cuántas unidades habrían ganado con 1 u a la cuota publicada. Sirve para calibrar:
+- Si tras **≥ 50 sombras** los 🟡 anotan claramente más que su `P_final` media y la sombra da ROI positivo, el modelo es demasiado conservador: subir `w` (más peso al modelo) o reducir el descuento por margen (§6.2).
+- Si anotan menos que su `P_final`, el modelo está bien calibrado o es optimista: no tocar.
+- Un fin de semana bueno o malo no cambia nada por sí solo.
 
 ### Métricas
 - **CLV** (métrica principal, porque converge mucho antes que el ROI):
