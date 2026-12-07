@@ -38,6 +38,27 @@ No buscamos quién va a anotar. Buscamos **precios equivocados**: casos en que l
 
 Cada dato debe registrarse con **fuente + fecha/hora**. Datos de más de 24 h para lesiones o de más de 2 h para cuotas se consideran desactualizados el día del partido.
 
+### 2.0 Fuente principal: conector NFL MCP
+
+Cuando estén disponibles, los datos de **lesiones, uso de jugadores, calendario y estadísticas recientes** salen del conector **NFL MCP**, en este orden:
+
+| Dato | Herramienta NFL MCP |
+|---|---|
+| Calendario, spread, total y total implícito por equipo | `nfl_schedule` (una llamada por semana: `season` + `week`) |
+| Lesiones y estado de práctica | `nfl_injuries` (`season`, `week`, `team`) |
+| Snaps / participación | `nfl_snap_counts` |
+| Uso en red zone (targets, carries, TDs) | `nfl_search_plays` con `situation = red_zone` y `group_by = receiver` / `rusher` |
+| Producción de temporada / reciente | `nfl_player_stats` (`stat_type` rushing/receiving), `nfl_team_stats` |
+| Plantilla actual | `nfl_roster` |
+
+Reglas:
+1. **Comprobar la frescura** de cada respuesta (`data_freshness`, `coverage_through`, `nfl_status.last_updated`). Si el MCP no cubre la semana pedida, ese dato cuenta como **no disponible en MCP**.
+2. **Si un dato no aparece en el MCP, se marca como "NO DISPONIBLE"**. Nunca se inventa ni se estima como si fuera real. Solo se puede completar con otra fuente verificable (NFL.com, sitio oficial del equipo), indicando cuál.
+3. Un jugador cuya selección depende de un dato NO DISPONIBLE crítico (estado de lesión, rol) **no entra en la lista**.
+4. **Cuotas Anytime TD:** el MCP no las tiene. Siguen saliendo de los sportsbooks (BetMGM y, cuando se pueda, DraftKings/FanDuel/Caesars).
+5. **Límite de uso:** el plan gratuito permite unas 50 llamadas al día. Se prioriza: 1 llamada de calendario por semana, lesiones por equipo solo en los partidos con candidatos y red zone por equipo.
+6. El formato de salida (§9) no cambia.
+
 ### 2.1 Jugador (ventana principal: últimos 4–6 partidos con el rol actual; temporada como prior)
 - Snap share y rutas corridas (route participation).
 - Carries, targets, target share, air yards share.
