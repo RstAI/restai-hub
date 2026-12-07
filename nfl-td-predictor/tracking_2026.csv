@@ -4,7 +4,7 @@ fecha,semana,jugador,equipo,rival,posicion,tipo,book,cuota_pick,hora_pick,cuota_
 2026-12-06,13,Devin Singletary,NYG,SF,RB,sombra,BetMGM,+105,2026-12-05 10:00,,+136,0.424,0.440,-0.097,0,HIT,0,1.05,,lesión (Skattebo fuera),TD de 5 yd por recepción
 2026-12-06,13,Chris Rodriguez,JAX,CHI,RB,sombra,BetMGM,+115,2026-12-05 10:00,,+135,0.471,0.443,-0.047,0,MISS,0,-1.00,,lesión (Tuten fuera),sin TD; JAX perdió 9-27
 2026-12-06,13,Ja'Marr Chase,CIN,CLE,WR,sombra,BetMGM,+120,2026-12-05 10:00,,+137,,0.439,-0.035,0,MISS,0,-1.00,,lesión (Higgins fuera),sin TD (anotaron Perine y Sampson)
-2026-12-06,13,Pat Freiermuth,PIT,HOU,TE,apuesta,BetMGM,+575,2026-12-05 10:00,,+489,0.252,0.183,0.238,0.5,PENDIENTE,,,,volumen RZ + historial (v2.1),activo confirmado; duda por enfermedad; kickoff 8:20 PM ET
+2026-12-06,13,Pat Freiermuth,PIT,HOU,TE,apuesta,BetMGM,+575,2026-12-05 10:00,,+489,0.252,0.183,0.238,0.5,HIT,+2.88,+5.75,,volumen RZ + historial (v2.1),ANOTÓ. Backtest v2.0 con MCP también lo marcó (EV +32%; mín +461; 1u = +5.75)
 2026-12-06,13,Saquon Barkley,PHI,ARI,RB,sombra,BetMGM,+100,2026-12-05 10:00,,+116,0.502,0.481,-0.038,0,HIT,0,1.00,,lesión (Bigsby fuera),2 TD por carrera
 2026-12-06,13,James Cook,BUF,NE,RB,sombra,BetMGM,-165,2026-12-05 10:00,,-134,,0.595,-0.045,0,HIT,0,0.61,,volumen RZ,TD por carrera
 2026-12-06,13,Hunter Henry,NE,BUF,TE,sombra,BetMGM,+450,2026-12-05 10:00,,+498,,0.184,0.011,0,HIT,0,4.50,,volumen RZ,TD por recepción; con v2.1 habría sido APUESTA
