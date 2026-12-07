@@ -98,7 +98,7 @@ def main() -> None:
     print(f"EV               {ev:+.1%}   (mínimo requerido {threshold:.0%})")
     print(f"Cuota mínima     {decimal_to_american(min_dec)}")
     verdict = "VALOR" if ev >= threshold else "EN LISTA" if ev >= -0.05 else "FUERA"
-    print(f"Veredicto        {verdict}" + (f"  — stake {stake:.2f} u" if verdict == "APUESTA" else ""))
+    print(f"Veredicto        {verdict}" + (f"  — stake {stake:.2f} u" if verdict == "VALOR" else ""))
 
 
 if __name__ == "__main__":
