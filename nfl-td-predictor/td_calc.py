@@ -97,7 +97,7 @@ def main() -> None:
     print(f"Cuota justa      {decimal_to_american(1 / p_final)}")
     print(f"EV               {ev:+.1%}   (mínimo requerido {threshold:.0%})")
     print(f"Cuota mínima     {decimal_to_american(min_dec)}")
-    verdict = "APUESTA" if ev >= threshold else "CERCA" if ev >= -0.05 else "PASS"
+    verdict = "VALOR" if ev >= threshold else "EN LISTA" if ev >= -0.05 else "FUERA"
     print(f"Veredicto        {verdict}" + (f"  — stake {stake:.2f} u" if verdict == "APUESTA" else ""))
 
 

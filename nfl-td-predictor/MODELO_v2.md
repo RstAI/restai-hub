@@ -263,29 +263,30 @@ Máximo **6 selecciones** por jornada completa. Si hay más candidatos, quédate
 
 ---
 
-## 9. FORMATO DE SALIDA (lista única)
+## 9. FORMATO DE SALIDA (lista única, sin etiquetas)
 
-Una sola lista con todos los jugadores que valen la pena, ordenada por horario de kickoff. **Máximo 2 jugadores por partido.** Sin tablas por partido.
+Una sola lista ordenada por horario de kickoff, **máximo 2 jugadores por partido**, sin etiquetas. El usuario decide si apuesta comparando la cuota de su sportsbook con la **cuota mínima**.
 
 ### 9.1 Quién entra en la lista
-- ✅ **APUESTA**: EV ≥ mínimo de su rango (§6.5). Apostar el stake indicado.
-- 🟡 **CERCA**: EV entre −5 % y el mínimo. Apostar **solo** si se encuentra la cuota mínima o mejor.
-- Los jugadores con EV < −5 % **no aparecen**.
-- Si un partido tiene más de 2 candidatos, se quedan los 2 con mayor EV.
+- Jugadores con EV ≥ −5 % a la mejor cuota encontrada (incluye a los que ya tienen valor y a los que están a poca distancia de tenerlo).
+- Si un partido tiene más de 2, se quedan los 2 con mayor EV.
+- Los jugadores con EV < −5 % no aparecen. Si un partido no tiene ninguno: NO BET.
 
 ### 9.2 Formato
 ```
-SEMANA X — ✅ Apuestas: N · 🟡 Cerca: M · Exposición: Z u
+SEMANA X — N jugadores
 
-| Horario | Jugador (equipo vs rival) | Cuota (book) | Cuota mínima | Etiqueta |
-|---|---|---|---|---|
-| 1 PM | Jugador A (SF @ NYG) | +165 (BetMGM) | +195 | 🟡 CERCA |
-| 4 PM | Jugador B (NE vs BUF) | +450 (BetMGM) | +398 | ✅ APUESTA · 0.5 u |
+| Horario | Jugador (equipo vs rival) | Cuota (book) | Cuota mínima |
+|---|---|---|---|
+| 1 PM | Jugador A (SF @ NYG) | +165 (BetMGM) | +195 |
+| 4 PM | Jugador B (NE vs BUF) | +450 (BetMGM) | +398 |
 ```
-Debajo, como mucho 3 líneas: lesiones pendientes que pueden cambiar la lista, partidos sin ningún jugador (NO BET) y exposición total.
+**Regla de uso:** si tu cuota es **igual o mejor** que la cuota mínima, hay valor. Si es peor, no lo hay.
+
+Debajo, como mucho 3 líneas: lesiones pendientes, partidos NO BET y stake sugerido para los que ya cumplen la cuota mínima.
 
 ### 9.3 Tracking
-Después de los partidos, la misma lista con una columna más: **¿Anotó?** (✅/❌), y el total de aciertos y de unidades con 1 u por jugador.
+La misma lista después de los partidos con una columna **¿Anotó?** (✅/❌) y el total de aciertos y unidades (1 u por jugador a la cuota publicada).
 
 **Modo detallado** añade por jugador: TD_equipo, shares, λ, P_modelo, P_mercado sin margen, P_final, EV, f_Kelly.
 
