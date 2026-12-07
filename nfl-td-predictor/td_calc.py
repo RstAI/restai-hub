@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Calculadora del TD NFL Predictor v2.1 (ver MODELO_v2.md, secciones 3, 6 y 7).
+"""Calculadora del TD NFL Predictor v2.0 (v2.1 opcional con --v21) (ver MODELO_v2.md, secciones 3, 6 y 7).
 
 Ejemplo:
   python3 td_calc.py --team-total 24.5 --rush-rate 0.45 \
@@ -11,7 +11,10 @@ import math
 
 TD_PER_POINT = 0.115
 PRIOR_K = {"rz_carries": 15, "rz_targets": 20}
-W_BY_QUALITY = {"escasa": 0.45, "normal": 0.65, "probada": 0.75}
+W_V20 = {"escasa": 0.35, "normal": 0.50, "probada": 0.60}
+W_V21 = {"escasa": 0.45, "normal": 0.65, "probada": 0.75}
+W_BY_QUALITY = W_V20
+V21 = False  # se activa con --v21
 
 
 def american_to_decimal(a: float) -> float:
@@ -31,12 +34,13 @@ def implied(a: float) -> float:
 def default_devig(a: float) -> float:
     """Descuento conservador por defecto (§6.2.3) cuando no se puede estimar el margen."""
     p = implied(a)
-    cut = 0.05 if a <= 150 else 0.09 if a <= 400 else 0.14
+    cut = ((0.05, 0.09, 0.14) if V21 else (0.08, 0.12, 0.18))[0 if a <= 150 else 1 if a <= 400 else 2]
     return p * (1 - cut)
 
 
 def min_ev(a: float) -> float:
-    return 0.03 if a <= 150 else 0.05 if a <= 300 else 0.08 if a <= 600 else 0.12
+    th = (0.03, 0.05, 0.08, 0.12) if V21 else (0.04, 0.06, 0.10, 0.15)
+    return th[0 if a <= 150 else 1 if a <= 300 else 2 if a <= 600 else 3]
 
 
 def shrink(observed: float, n: float, prior: float, k: float) -> float:
@@ -59,8 +63,11 @@ def main() -> None:
     ap.add_argument("--fair-market", type=float, help="P de mercado sin margen, si ya la calculaste")
     ap.add_argument("--data-quality", choices=W_BY_QUALITY, default="normal")
     ap.add_argument("--td-hist", help="TDs/partidos de la temporada, p. ej. 8/11 (§3.5b)")
+    ap.add_argument("--v21", action="store_true", help="usar parámetros v2.1 (por defecto v2.0)")
     ap.add_argument("--bankroll-units", type=float, default=100)
     a = ap.parse_args()
+    global V21
+    V21 = a.v21
 
     td_team = a.team_total * TD_PER_POINT
     lam = (td_team * a.rush_rate * a.rush_share * clamp(a.adj_rush, 0.75, 1.30)
@@ -71,7 +78,7 @@ def main() -> None:
         lam = (1 - weight) * lam + weight * (tds / games)
     p_model = 1 - math.exp(-lam)
     p_mkt = a.fair_market if a.fair_market is not None else default_devig(a.odds)
-    w = W_BY_QUALITY[a.data_quality]
+    w = (W_V21 if V21 else W_V20)[a.data_quality]
     p_final = w * p_model + (1 - w) * p_mkt
 
     dec = american_to_decimal(a.odds)
@@ -90,7 +97,7 @@ def main() -> None:
     print(f"Cuota justa      {decimal_to_american(1 / p_final)}")
     print(f"EV               {ev:+.1%}   (mínimo requerido {threshold:.0%})")
     print(f"Cuota mínima     {decimal_to_american(min_dec)}")
-    verdict = "APUESTA" if ev >= threshold else "PASS"
+    verdict = "APUESTA" if ev >= threshold else "CERCA" if ev >= -0.05 else "PASS"
     print(f"Veredicto        {verdict}" + (f"  — stake {stake:.2f} u" if verdict == "APUESTA" else ""))
 
 

@@ -1,10 +1,10 @@
-# TD NFL PREDICTOR 2026 — HIGH-ODDS EDGE HUNTER v2.1
+# TD NFL PREDICTOR 2026 — HIGH-ODDS EDGE HUNTER v2.0
 
 Modelo cuantitativo de Anytime Touchdown Props (ATD)
 
 > Cambios clave frente a v1: probabilidad calculada con un modelo explícito (team TDs × TD share → Poisson) en lugar de un "score" cualitativo; quitar el margen (devig) de forma concreta; mezclar modelo y mercado para no sobreestimar la ventaja; umbrales de EV según el rango de cuota; staking con Kelly fraccional; CLV y calibración como métricas principales; reglas de liquidación y de datos faltantes explícitas. Se elimina el objetivo del "75 %", que en ATD casi nunca existe y contradecía la búsqueda de cuotas altas.
 
-> **v2.1 (tras la semana 13):** el modelo era demasiado estricto, porque castigaba la ventaja tres veces (margen + mezcla con el mercado + umbral alto) y no usaba el historial de TDs del jugador. Cambios: historial de TDs con peso limitado (§3.5b), más peso al modelo en la mezcla (§6.3), descuento por margen menor (§6.2), umbrales de EV más bajos (§6.5) y una salida de **máximo 2 jugadores por partido** ordenados por probabilidad (§9). El diagnóstico completo está en el Anexo A.
+> **Versión activa: v2.0** (elección del usuario tras la semana 13). Los ajustes v2.1 se conservan como opción (`td_calc.py --v21`) y su diagnóstico está en el Anexo A. **Nota v2.1 (no activa):** el modelo era demasiado estricto, porque castigaba la ventaja tres veces (margen + mezcla con el mercado + umbral alto) y no usaba el historial de TDs del jugador. Cambios: historial de TDs con peso limitado (§3.5b), más peso al modelo en la mezcla (§6.3), descuento por margen menor (§6.2), umbrales de EV más bajos (§6.5) y una salida de **máximo 2 jugadores por partido** ordenados por probabilidad (§9). El diagnóstico completo está en el Anexo A.
 
 ---
 
@@ -263,32 +263,29 @@ Máximo **6 selecciones** por jornada completa. Si hay más candidatos, quédate
 
 ---
 
-## 9. FORMATO DE SALIDA (v2.1: máximo 2 jugadores por partido)
+## 9. FORMATO DE SALIDA (lista única)
 
-### 9.1 Regla de selección por partido
-1. Calcula `P_final` de todos los jugadores relevantes del partido.
-2. Muestra **solo los 2 con mayor `P_final`** (mayor probabilidad de anotar).
-3. A cada uno ponle su etiqueta de valor:
-   - ✅ **APUESTA**: EV ≥ mínimo de su rango (§6.5).
-   - 🟡 **CERCA**: EV entre −5 % y el mínimo. Apostar solo a la cuota mínima o mejor.
-   - ❌ **PRECIO CORTO**: probable que anote, pero la cuota paga menos de lo que vale.
-4. Marca con ⭐ la **mejor opción del partido**: el jugador ✅ con mayor EV. Si ninguno es ✅, el 🟡 con mayor EV. Si los dos son ❌, el partido es **NO BET**.
-5. **Excepción:** si existe un ✅ APUESTA fuera del top 2 (por ejemplo, un TE a +575), se añade como tercera línea marcada "💎 valor fuera del top 2".
+Una sola lista con todos los jugadores que valen la pena, ordenada por horario de kickoff. **Máximo 2 jugadores por partido.** Sin tablas por partido.
+
+### 9.1 Quién entra en la lista
+- ✅ **APUESTA**: EV ≥ mínimo de su rango (§6.5). Apostar el stake indicado.
+- 🟡 **CERCA**: EV entre −5 % y el mínimo. Apostar **solo** si se encuentra la cuota mínima o mejor.
+- Los jugadores con EV < −5 % **no aparecen**.
+- Si un partido tiene más de 2 candidatos, se quedan los 2 con mayor EV.
 
 ### 9.2 Formato
 ```
-SEMANA X — Apuestas ✅: N · Exposición: Z u
+SEMANA X — ✅ Apuestas: N · 🟡 Cerca: M · Exposición: Z u
 
-### A @ B — día hh:mm ET
-| | Jugador | Prob. | Cuota | Mínima | Valor |
-|---|---|---|---|---|---|
-| ⭐ | Jugador 1 (EQ) | 48 % | +115 (book) | +105 | ✅ APUESTA · 0.5 u |
-|   | Jugador 2 (EQ) | 62 % | −200 | −170 | ❌ PRECIO CORTO |
+| Horario | Jugador (equipo vs rival) | Cuota (book) | Cuota mínima | Etiqueta |
+|---|---|---|---|---|
+| 1 PM | Jugador A (SF @ NYG) | +165 (BetMGM) | +195 | 🟡 CERCA |
+| 4 PM | Jugador B (NE vs BUF) | +450 (BetMGM) | +398 | ✅ APUESTA · 0.5 u |
 ```
-- Si el partido ya empezó: **🔒 CERRADO**, sin cambios.
-- Al final: lista de compra (✅ y 🟡 con su cuota mínima), pendientes de lesiones y exposición total.
+Debajo, como mucho 3 líneas: lesiones pendientes que pueden cambiar la lista, partidos sin ningún jugador (NO BET) y exposición total.
 
-**Importante:** "mayor probabilidad" no significa "mejor apuesta". En la prueba de la semana 13, apostar 1 u a los 2 más probables de cada partido de la 1 PM dio 6/14 aciertos y **−3.6 u** (ROI −26 %), porque los favoritos pagan poco. Por eso la columna "Valor" decide si se apuesta, y la probabilidad solo decide a quién se muestra.
+### 9.3 Tracking
+Después de los partidos, la misma lista con una columna más: **¿Anotó?** (✅/❌), y el total de aciertos y de unidades con 1 u por jugador.
 
 **Modo detallado** añade por jugador: TD_equipo, shares, λ, P_modelo, P_mercado sin margen, P_final, EV, f_Kelly.
 
