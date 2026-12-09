@@ -1,0 +1,10 @@
+fecha_registro_utc,competicion,partido,kickoff_utc,grado_datos,origen_probabilidades,lambda_local,lambda_visit,p1,pX,p2,pO2.5,pBTTS,precios_usados,veredicto,cuota_cierre,resultado,PL,CLV
+2026-12-09T18:45Z,UCL MD6,Arsenal vs Real Madrid,2026-12-09T20:00Z,C,mercado sin margen (sin modelo independiente),1.92,1.60,0.443,0.235,0.322,0.67,0.68,Novig 2.22/4.17/3.13 (8-dic),NO EVALUABLE,,,,
+2026-12-09T18:45Z,UCL MD6,Dortmund vs Inter,2026-12-09T20:00Z,C,mercado sin margen (sin modelo independiente),1.66,1.60,0.385,0.249,0.366,0.62,0.64,bet365/Ladbrokes 2.50/3.80/2.70,NO EVALUABLE,,,,
+2026-12-09T18:45Z,UCL MD6,Liverpool vs Porto,2026-12-09T20:00Z,C,mercado sin margen (sin modelo independiente),2.34,1.06,0.641,0.203,0.156,0.65,0.59,Sky Bet 1.50/4.50/6.00,NO EVALUABLE,,,,
+2026-12-09T18:45Z,UCL MD6,PSV vs Atletico Madrid,2026-12-09T20:00Z,C,mercado sin margen (sin modelo independiente),1.48,1.98,0.281,0.233,0.485,0.66,0.66,Ladbrokes/Smarkets 3.40/4.00/~2.00,NO EVALUABLE,,,,
+2026-12-09T18:45Z,UCL MD6,LASK vs Fenerbahce,2026-12-09T20:00Z,C,Kalshi normalizado,1.58,1.76,0.338,0.245,0.417,0.64,0.65,Kalshi 34/25/42; bet365 2.75/-/2.38,NO EVALUABLE,,,,
+2026-12-09T18:45Z,UCL MD6,Lens vs Bodo/Glimt,2026-12-09T20:00Z,D,mercado 2 vias + total supuesto 2.7,1.40,1.30,0.380,0.280,0.340,0.50,0.55,Lens ~2.50 / Bodo ~2.80 (empate N/D),NO BET,,,,
+2026-12-09T18:45Z,UCL MD6,Stuttgart vs Lille,2026-12-09T20:00Z,D,mercado 2 vias + total supuesto 2.7,1.66,1.04,0.501,0.267,0.232,0.50,0.52,Stuttgart ~1.80 / Lille ~4.00 (empate N/D),NO BET,,,,
+2026-12-09T18:45Z,UCL MD6,Real Betis vs Como,2026-12-09T17:45Z,-,EN VIVO al registrar: sin pronostico previo,,,,,,,,Betmines 2.55/3.75/2.50,EXCLUIDO (en vivo),,,,
+2026-12-09T18:45Z,UCL MD6,Slovan Bratislava vs Shakhtar,2026-12-09T17:45Z,-,EN VIVO al registrar: sin pronostico previo,,,,,,,,Betmines 5.00/4.00/1.65,EXCLUIDO (en vivo),,,,
