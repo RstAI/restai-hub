@@ -155,10 +155,14 @@ Los ratings de ligas distintas no son comparables directamente. Traduce la fuerz
 | Situación | Pronóstico |
 |---|---|
 | Un equipo supera al otro en ≥ 6 puntos y el empate es < 30 % | **Gana ese equipo** (el otro es el posible perdedor) |
-| Empate ≥ 30 %, o diferencia < 6 puntos con pocos goles esperados (λ total < 2.4) | **EMPATE** |
-| Diferencia < 6 puntos con muchos goles esperados (λ total ≥ 2.4) | **PAREJO**: se indica el lado ligeramente favorecido y "12" (no empate) |
+| Empate ≥ 30 %, o diferencia < 3 puntos | **EMPATE** |
+| Diferencia de 3 a 6 puntos | **PAREJO, ligera ventaja de [equipo]** |
 
 - Si el favorito no llega al 45 %, añade la **doble oportunidad** (1X o X2) como lectura de respaldo.
+
+### 6.1.1 Marcador probable
+- El **marcador probable** es el más probable **dentro del resultado pronosticado** (si gana el local, el mejor marcador con victoria local; si es empate, el mejor empate). Así el marcador nunca contradice el resultado.
+- Si el marcador más probable de toda la matriz es otro (a menudo 1-1), se menciona como alternativa.
 
 ### 6.2 Confianza
 | Nivel | Condición |
@@ -221,40 +225,30 @@ p1 | pX | p2 | pronóstico | confianza | factores clave | resultado_real | acier
 
 ---
 
-## 10. FORMATO DE SALIDA
+## 10. FORMATO DE SALIDA (FÁCIL DE LEER)
 
-### 10.1 Ficha por partido
-```
-⚽ [Competición] — Equipo A vs Equipo B
-🕒 Inicio: HH:MM local / HH:MM UTC | Grado de datos: A/B/C/D
+La prioridad es que el usuario vea en segundos **el resultado y el marcador de cada partido**. Los detalles van después y resumidos.
 
-🎯 PRONÓSTICO: GANA [EQUIPO] | EMPATE | PAREJO
-   Posible ganador: ___ · Posible perdedor: ___
-   Probabilidades: Local __ % · Empate __ % · Visitante __ %
-   Confianza: ALTA / MEDIA / BAJA / MUY BAJA
-   Doble oportunidad (si aplica): 1X / X2 (__ %)
-
-📊 Respaldo con datos
-   xG proyectado (λ): A __ · B __ [E]
-   Factores: [tabla de la sección 4, resumida en viñetas con cifra y fuente]
-   Bajas: [jugador, motivo, impacto, fuente, hora]
-   Contraste externo: Opta __ % / otros modelos __ %
-
-🔢 Marcadores más probables: __ (__ %) · __ · __
-⚠️ Qué podría cambiarlo: [1–3 puntos]
-```
-
-### 10.2 Resumen de la jornada
-| Partido | Local / Empate / Visitante | Pronóstico | Posible ganador | Confianza |
+### 10.1 Resumen primero (siempre arriba)
+| Partido | Resultado probable | Marcador probable | Prob. (L / E / V) | Confianza |
 |---|---|---|---|---|
+| Equipo A – Equipo B | **Gana Equipo A** | **2-1** | 55 / 25 / 20 % | 🟢 Alta |
 
-Después:
-1. **Pronósticos más sólidos**: confianza ALTA.
-2. **Partidos parejos o con empate probable.**
-3. **Posibles sorpresas**: el no favorito con argumentos de datos para ganar.
-4. **Fuentes consultadas y no disponibles**, con hora.
+### 10.2 Ficha corta por partido (máximo 5 líneas)
+```
+⚽ Equipo A vs Equipo B — 20:00 UTC
+✅ Resultado: GANA EQUIPO A   |   Marcador: 2-1 (alternativa 1-1)
+📊 Local 55 % · Empate 25 % · Visitante 20 %   |   Confianza: ALTA
+🔑 Por qué: [2–3 datos clave en una línea, con cifra]
+⚠️ Ojo: [la principal duda, en una línea]
+```
 
----
+### 10.3 Cierre (breve)
+- **Más seguros:** los de confianza alta.
+- **Posibles sorpresas:** el no favorito con argumentos.
+- **Fuentes:** lista corta, indicando las que no se pudieron consultar.
+
+Nada de bloques largos ni tecnicismos en la respuesta al usuario. Los cálculos completos (λ, tablas de factores) solo se muestran si el usuario los pide con **ANALIZAR**.
 
 ## 11. REGLAS INNEGOCIABLES
 
