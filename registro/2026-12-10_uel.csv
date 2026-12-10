@@ -1,0 +1,13 @@
+fecha_registro_utc,modelo,competicion,partido,kickoff_utc,grado,lambda_local,lambda_visit,p1,pX,p2,pronostico,marcador,confianza,ajustes_local,ajustes_visit,resultado_real,acierto
+2026-12-10T16:20Z,v7.0,UEL MD6,Anderlecht vs Hoffenheim,17:45,C,1.63,1.17,0.46,0.27,0.27,GANA LOCAL,1-0,MEDIA,tendencia+4,plantilla-6 tendencia-2,,
+2026-12-10T16:20Z,v7.0,UEL MD6,Jagiellonia vs Crystal Palace,17:45,C,1.35,1.73,0.29,0.25,0.46,GANA VISITANTE,1-2,MEDIA,tendencia+4,plantilla-10 tendencia-3,,
+2026-12-10T16:20Z,v7.0,UEL MD6,Hapoel Beer Sheva vs Juventus (neutral Bucarest),17:45,C,0.99,2.24,0.15,0.21,0.64,GANA VISITANTE,0-2,MEDIA,plantilla-4 tendencia-5,plantilla-8 contexto-3,,
+2026-12-10T16:20Z,v7.0,UEL MD6,Omonia vs Celtic,17:45,C,1.26,1.55,0.30,0.27,0.43,GANA VISITANTE,1-2,BAJA,plantilla-12 tendencia-4,plantilla-5 tendencia+4 matchup+5,,
+2026-12-10T16:20Z,v7.0,UEL MD6,Marseille vs Celta (sin publico),17:45,C,1.46,1.23,0.41,0.28,0.31,GANA LOCAL,1-0,BAJA,plantilla-4 tendencia+2,plantilla-15 tendencia-4,,
+2026-12-10T16:20Z,v7.0,UEL MD6,Bayer Leverkusen vs Besiktas,20:00,C,1.99,1.04,0.57,0.24,0.19,GANA LOCAL,2-1,MEDIA,plantilla-4,plantilla-10 tendencia+3,,
+2026-12-10T16:20Z,v7.0,UEL MD6,AC Milan vs Sunderland,20:00,C,1.39,0.99,0.44,0.30,0.26,GANA LOCAL,1-0,BAJA,plantilla-6 tendencia+4,plantilla-15 contexto-3,,
+2026-12-10T16:20Z,v7.0,UEL MD6,Lyon vs Union Saint-Gilloise,20:00,C,1.13,1.66,0.25,0.26,0.49,GANA VISITANTE,0-1,MEDIA,plantilla-8 tendencia-3,tendencia+3,,
+2026-12-10T16:20Z,v7.0,UEL MD6,Bournemouth vs Viktoria Plzen,20:00,C,2.22,0.92,0.65,0.21,0.14,GANA LOCAL,2-0,MEDIA,plantilla-3 contexto-3,plantilla-2,,
+2026-12-10T16:20Z,v7.0,UEL MD6,Benfica vs OFI Crete,20:00,C,2.12,1.14,0.58,0.22,0.20,GANA LOCAL,2-1,MEDIA,plantilla-5 tendencia-2,plantilla-10 tendencia+3,,
+2026-12-10T16:20Z,v7.0,UEL MD6,Real Sociedad vs Torreense,20:00,C,1.73,1.18,0.48,0.26,0.26,GANA LOCAL,2-1,MEDIA,plantilla-3 tendencia-5,plantilla-5,,
+2026-12-10T16:20Z,v7.0,UEL MD6,Salzburg vs Sparta Prague,20:00,C,1.52,1.30,0.41,0.27,0.32,GANA LOCAL,2-1,BAJA,plantilla-8 tendencia+3,tendencia-5 contexto-2,,
