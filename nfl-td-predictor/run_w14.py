@@ -1,4 +1,5 @@
-# Semana 14 (2026) — modelo v2.0. Uso en zona roja: NFL MCP (semanas 1-12, último pull).
+# Semana 14 (2026) — modelo v2.0 CON NFL MCP. Zona roja por equipo (team=MIN/NE), semanas 1-12;
+# Maye OUT: sus 6 acarreos RZ se quitan del total de NE.
 # Cuotas: BetMGM. Líneas: Covers/DeFi Rate. Lesiones: NFL.com (MCP no disponible en esta sesión).
 import math, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -9,17 +10,17 @@ RR = {'NE': .30, 'MIN': .38}
 G = 12
 # juego, hora, equipo, rival, total implícito, jugador, cuota, car, car_eq, tgt, tgt_eq, TDs
 P = [
-('MIN@NE','Jue 8:15','MIN','NE',22.5,'Justin Jefferson',135,0,28,11,38,5),
-('MIN@NE','Jue 8:15','MIN','NE',22.5,'Aaron Jones',145,17,28,5,38,5),
-('MIN@NE','Jue 8:15','MIN','NE',22.5,'Jordan Mason',165,7,28,1,38,2),
-('MIN@NE','Jue 8:15','MIN','NE',22.5,'T.J. Hockenson',230,0,28,9,38,3),
-('MIN@NE','Jue 8:15','MIN','NE',22.5,'Jordan Addison',290,0,28,2,38,1),
-('MIN@NE','Jue 8:15','NE','MIN',17.0,'Rhamondre Stevenson',105,12,19,2,41,4),
-('MIN@NE','Jue 8:15','NE','MIN',17.0,'Hunter Henry',400,0,19,6,41,3),
-('MIN@NE','Jue 8:15','NE','MIN',17.0,'DeMario Douglas',450,0,19,4,41,4),
-('MIN@NE','Jue 8:15','NE','MIN',17.0,'Eli Raridon',475,0,19,6,41,3),
-('MIN@NE','Jue 8:15','NE','MIN',17.0,'Romeo Doubs',500,0,19,5,41,3),
-('MIN@NE','Jue 8:15','NE','MIN',17.0,'Mack Hollins',500,0,19,6,41,1),
+('MIN@NE','Jue 8:15','MIN','NE',22.5,'Justin Jefferson',135,0,33,14,52,5),
+('MIN@NE','Jue 8:15','MIN','NE',22.5,'Aaron Jones',145,19,33,8,52,5),
+('MIN@NE','Jue 8:15','MIN','NE',22.5,'Jordan Mason',165,13,33,1,52,2),
+('MIN@NE','Jue 8:15','MIN','NE',22.5,'T.J. Hockenson',230,0,33,12,52,3),
+('MIN@NE','Jue 8:15','MIN','NE',22.5,'Jordan Addison',290,0,33,3,52,1),
+('MIN@NE','Jue 8:15','NE','MIN',17.0,'Rhamondre Stevenson',105,22,32,5,49,4),
+('MIN@NE','Jue 8:15','NE','MIN',17.0,'Hunter Henry',400,0,32,7,49,3),
+('MIN@NE','Jue 8:15','NE','MIN',17.0,'DeMario Douglas',450,0,32,4,49,4),
+('MIN@NE','Jue 8:15','NE','MIN',17.0,'Eli Raridon',475,0,32,7,49,3),
+('MIN@NE','Jue 8:15','NE','MIN',17.0,'Romeo Doubs',500,0,32,6,49,3),
+('MIN@NE','Jue 8:15','NE','MIN',17.0,'Mack Hollins',500,0,32,8,49,1),
 ]
 am = lambda d: f"+{round((d-1)*100)}" if d >= 2 else f"-{round(100/(d-1))}"
 for g,h,tm,op,tt,n,o,c,ce,t,te,tds in P:
