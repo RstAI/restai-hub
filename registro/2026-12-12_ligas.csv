@@ -1,0 +1,11 @@
+fecha_registro_utc,modelo,liga,partido,kickoff_utc,grado,lambda_local,lambda_visit,p1,pX,p2,pronostico,marcador,confianza,resultado_real,acierto
+2026-12-12T13:55Z,v7.0,Serie A,Cagliari vs Venezia,14:00,C,1.40,1.05,0.43,0.29,0.27,GANA LOCAL,1-0,BAJA,,
+2026-12-12T13:55Z,v7.0,Premier League,Liverpool vs Leeds,15:00,C,1.28,1.13,0.38,0.30,0.32,EMPATE,1-1,BAJA,,
+2026-12-12T13:55Z,v7.0,Premier League,Fulham vs Brentford,15:00,C,1.05,1.33,0.28,0.30,0.42,GANA VISITANTE,0-1,BAJA,,
+2026-12-12T13:55Z,v7.0,Premier League,Ipswich vs Newcastle,15:00,C,1.37,1.39,0.36,0.28,0.37,EMPATE,1-1,BAJA,,
+2026-12-12T13:55Z,v7.0,LaLiga,Villarreal vs Rayo Vallecano,15:15,C,1.46,1.02,0.46,0.29,0.26,GANA LOCAL,1-0,MEDIA,,
+2026-12-12T13:55Z,v7.0,Premier League,Manchester City vs Chelsea,17:30,C,1.98,1.31,0.51,0.24,0.25,GANA LOCAL,2-1,MEDIA,,
+2026-12-12T13:55Z,v7.0,LaLiga,Malaga vs Barcelona,17:30,C,0.99,2.68,0.11,0.17,0.72,GANA VISITANTE,0-2,MEDIA,,
+2026-12-12T13:55Z,v7.0,Serie A,Lecce vs Sassuolo,17:00,C,1.42,0.97,0.46,0.29,0.25,GANA LOCAL,1-0,MEDIA,,
+2026-12-12T13:55Z,v7.0,Serie A,Como vs Bologna,19:45,C,1.33,0.98,0.43,0.30,0.27,EMPATE,1-1,BAJA,,
+2026-12-12T13:55Z,v7.0,LaLiga,Betis vs Racing,20:00,C,1.54,1.14,0.45,0.28,0.28,GANA LOCAL,1-0,BAJA,,
