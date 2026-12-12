@@ -1,0 +1,45 @@
+# NFL MCP nfl_search_plays season=2026 situation=red_zone team=X (datos hasta semana 12). R=acarreos, T=targets
+TB R B.Irving 50; B.Mayfield 9; K.Gainwell 6; S.Tucker 5; J.Daniels 2; E.Egbuka 1; T.Johnson 1
+TB T E.Egbuka 11; B.Irving 10; C.Otton 8; T.Hurst 6; C.Godwin 6; K.Gainwell 4; T.Johnson 3; B.Sharp 2
+BAL R D.Henry 53; L.Jackson 5; J.Hill 4; T.Huntley 2; Z.Flowers 2
+BAL T Z.Flowers 10; M.Andrews 10; J.Lane 7; J.Hill 4; R.Bateman 4; D.Henry 3; J.Cuevas 2; C.Moore 2; M.Hibner 1; D.Walker 1; D.Smythe 1
+KC R K.Walker 35; E.Johnson 13; P.Mahomes 3; T.Kelce 1; J.Fields 1
+KC T K.Walker 10; X.Worthy 9; R.Rice 9; T.Kelce 7; N.Gray 4; J.Downs 4; E.Johnson 3; J.Royals 3; C.Allen 3; T.Thornton 2; B.Smith 1; A.Armstrong 1
+CIN R S.Perine 20; C.Brown 17; J.Burrow 13
+CIN T J.Chase 17; T.Higgins 9; M.Gesicki 8; C.Brown 6; J.Endries 5; D.Sample 3; D.Meyers 3; T.Hudson 3; A.Iosivas 3; M.Tinsley 3; C.Young 2; S.Perine 2; E.All 1
+HOU R W.Marks 21; D.Montgomery 13; E.Demercado 2; J.Jordan 2; X.Hutchinson 2; C.Stroud 1; T.Dell 1; N.Collins 1
+HOU T N.Collins 9; D.Schultz 8; X.Hutchinson 6; F.Moreau 4; J.Noel 4; K.Boutte 4; W.Marks 4; D.Montgomery 3; M.Harrison 3; M.Klein 2; C.Stover 2; J.Wayne 1; T.Dell 1
+WAS R J.Croskey-Merritt 17; R.White 8; J.Daniels 8; A.Ekeler 5; K.Allen 4; J.McNichols 3; M.Mariota 2
+WAS T S.Diggs 10; R.White 5; A.Williams 4; T.Burks 4; T.McLaurin 4; A.Ekeler 2; J.Bates 2; C.Okonkwo 2; V.Jefferson 1; B.Sinnott 1; D.Brown 1; J.Croskey-Merritt 1
+ATL R Bi.Robinson 37; Br.Robinson 6; M.Penix 6; K.Herbert 1; C.Woerner 1; J.Miller 1
+ATL T D.London 10; K.Pitts 9; J.Dotson 7; O.Zaccheaus 5; C.Blair 4; Z.Branch 3; Bi.Robinson 5; C.Woerner 2; Br.Robinson 2; B.Collins 2; A.Hooper 1; N.Muse 1; K.Herbert 1; J.Matthews 1
+CLE R Q.Judkins 23; D.Watson 9; K.Concepcion 4; S.Sanders 4; D.Sampson 3; A.Estime 2; R.Sanders 2
+CLE T D.Boston 12; H.Fannin 5; J.Jeudy 5; Q.Judkins 5; K.Concepcion 4; B.Whiteheart 1; J.McLaughlin 1; D.Sampson 1
+DEN R J.Coleman 20; J.Dobbins 14; B.Nix 8; M.Mims 2; E.Engram 1; R.Harvey 1; T.Badie 1; A.Prentice 1
+DEN T C.Sutton 10; J.Waddle 9; P.Bryant 6; N.Adkins 4; E.Engram 4; R.Harvey 4; A.Trautman 3; T.Franklin 3; T.Badie 2; J.Coleman 1; J.Dobbins 1; M.Mims 1
+NYJ R B.Allen 23; B.Hall 20; I.Davis 5; A.Beck 2; G.Smith 2; K.Sadiq 1; C.Klubnik 1
+NYJ T G.Wilson 10; M.Taylor 6; A.Mitchell 5; B.Allen 5; S.Shepard 4; I.Williams 3; K.Sadiq 3; J.Ruckert 2; B.Hall 2; O.Cooper 2; J.Woods 1; I.Davis 1
+CHI R D.Swift 42; K.Monangai 19; R.Johnson 11; C.Williams 7; L.Burden 4; T.Bagent 2; C.Keenum 1; K.Raymond 1; S.Ahmed 1
+CHI T C.Loveland 12; R.Odunze 11; L.Burden 11; K.Raymond 6; D.Swift 4; R.Johnson 2; J.Walker 1; S.Ahmed 1; C.Kmet 1; S.Roush 1; S.Carlson 1; K.Monangai 1
+MIA R O.Gordon 28; D.Achane 7; M.Willis 5; J.Wright 5; M.Washington 3; K.McCord 1
+MIA T G.Dulcich 8; C.Douglas 7; K.Coleman 5; M.Washington 4; W.Kacmarek 2; J.Tolbert 2; O.Gordon 1
+IND R J.Taylor 37; S.McGowan 9; D.Jones 5; A.Richardson 4; T.Warren 1; J.Downs 1; A.Dulin 1
+IND T T.Warren 6; J.Downs 6; K.Allen 5; L.Treadwell 4; J.Taylor 3; M.Alie-Cox 1; A.Dulin 1; A.Pierce 1; W.Mallory 1; A.Ogletree 1
+PHI R S.Barkley 15; W.Shipley 12; D.Pierce 7; J.Hurts 7; T.Bigsby 5; J.Milton 4; E.Mitchell 1
+PHI T D.Smith 5; D.Cooper 4; D.Wicks 4; M.Lemon 4; D.Goedert 3; Z.Ertz 2; D.Pierce 1; E.Mitchell 1
+TEN R T.Pollard 41; C.Ward 16; N.Singleton 3; T.Spears 2; M.Carter 2
+TEN T E.Ayomanor 12; W.Robinson 10; C.Tate 5; G.Helm 5; D.Bellinger 4; C.Ridley 3; C.Dike 2; X.Restrepo 2; M.Carter 1; T.Pollard 1
+DET R J.Gibbs 64; J.Goff 4; S.Vaki 4; J.Williams 1
+DET T A.St. Brown 20; S.LaPorta 14; J.Williams 11; J.Gibbs 10; I.TeSlaa 8; B.Wright 2; S.Vaki 1; L.Borom 1; T.Conklin 1
+NYG R C.Skattebo 21; N.Harris 8; J.Winston 7; D.Singletary 7; T.Tracy 4; P.Mafah 3; J.McCarthy 2
+NYG T I.Likely 15; M.Nabers 13; M.Fields 6; D.Singletary 4; C.Skattebo 2; P.Ricard 2; T.Johnson 1; T.Tracy 1; T.Fidone 1; C.Manhertz 1; D.Mooney 1
+SEA R E.Wilson 19; Z.Charbonnet 15; G.Holani 9; J.Price 9; A.Barner 6; R.Shaheed 2; V.Jones 2; D.Lock 1
+SEA T J.Smith-Njigba 13; A.Barner 11; C.Kupp 6; R.Shaheed 4; T.Horton 3; E.Saubert 2; G.Holani 2; Z.Charbonnet 2; E.Wilson 1; V.Jones 1
+BUF R J.Cook 52; J.Allen 24; T.Johnson 5; K.Shakir 2; G.Dortch 1; D.Moore 1; R.Davis 1
+BUF T D.Kincaid 9; D.Moore 9; K.Shakir 9; D.Knox 7; K.Coleman 6; T.Johnson 4; J.Cook 4; J.Hawes 1; K.Latu 1; J.Palmer 1; S.Bell 1
+GB R J.Jacobs 14; M.Lloyd 13; K.Johnson 10; C.Brooks 8; P.Strong 7; J.Love 5; S.Williams 2; T.Kraft 2
+GB T M.Golden 19; T.Kraft 10; C.Watson 8; J.Jacobs 6; S.Moore 5; M.Lloyd 3; B.Melton 2; S.Williams 1; J.Smith 1; P.Strong 1; J.Reed 1
+PIT R J.Warren 13; R.Dowdle 10; T.Homer 3; L.Nichols 3; P.Freiermuth 1; A.Rodgers 1; M.Rudolph 1
+PIT T G.Bernard 11; P.Freiermuth 10; D.Washington 8; D.Metcalf 6; J.Warren 6; R.Wilson 3; M.Hurleman 2; B.Skowronek 2; R.Dowdle 2; L.Nichols 1; R.Tonyan 1
+JAX R B.Tuten 31; C.Rodriguez 18; A.Abdullah 7; T.Lawrence 6
+JAX T J.Meyers 18; P.Washington 15; J.Cameron 8; Bri.Thomas 7; B.Strange 6; B.Tuten 4; N.Boerkircher 4; T.Hunter 2; A.Abdullah 2; C.Williams 1; C.Rodriguez 1; L.Allen 1
