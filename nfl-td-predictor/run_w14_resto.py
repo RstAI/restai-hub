@@ -92,7 +92,7 @@ if __name__ == '__main__':
             for tm, op, tt in ((a, h, ta), (h, a, th_)):
                 for n, o, r, nota in evaluate(tm, op, tt, v): rows.append((tm, n, o, r, nota))
             rows = sorted([x for x in rows if x[3]], key=lambda x: -x[3][2])
-            sel = [x for x in rows if x[3][2] >= -.05][:2]
+            sel = [x for x in rows if x[3][2] >= -.05][:1]
             if not sel: print(f"{g:8} {hr:8} NO BET"); continue
             for tm, n, o, r, nota in sel:
                 tag = "VALOR %.2fu" % r[5] if r[2] >= r[3] else ""

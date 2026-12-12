@@ -286,11 +286,11 @@ Máximo **6 selecciones** por jornada completa. Si hay más candidatos, quédate
 
 ## 9. FORMATO DE SALIDA (lista única, sin etiquetas)
 
-Una sola lista ordenada por horario de kickoff, **máximo 2 jugadores por partido**, sin etiquetas. El usuario decide si apuesta comparando la cuota de su sportsbook con la **cuota mínima**.
+Una sola lista ordenada por horario de kickoff, **máximo 1 jugador por partido** (el de mayor EV), sin etiquetas. El usuario decide si apuesta comparando la cuota de su sportsbook con la **cuota mínima**.
 
 ### 9.1 Quién entra en la lista
 - Jugadores con EV ≥ −5 % a la mejor cuota encontrada (incluye a los que ya tienen valor y a los que están a poca distancia de tenerlo).
-- Si un partido tiene más de 2, se quedan los 2 con mayor EV.
+- Si un partido tiene más de 1, se queda solo el de mayor EV (un solo nombre por juego para evitar dudas entre opciones).
 - Los jugadores con EV < −5 % no aparecen. Si un partido no tiene ninguno: NO BET.
 
 ### 9.2 Formato

@@ -70,6 +70,8 @@ for v,label in ((0,'SIN MCP (ESPN)'),(1,'CON MCP (zona roja)')):
         k = max(0,(pf*dec-1)/(dec-1)); st = min(.25 if o > 600 else 1, .25*k*100)
         rows.append((GAME[tm],n,tm,o,pm,pf,ev,th,am((1+th)/pf),st,nota))
     for g in ('NO@CAR','LAC@LV','LAR@SF'):
-        for r in sorted([r for r in rows if r[0][0]==g], key=lambda r:-r[6]):
+        sel = [r for r in sorted([r for r in rows if r[0][0]==g], key=lambda r:-r[6]) if r[6] >= -.05][:1]  # §9: 1 jugador por juego
+        if not sel: print(f"{g:7} NO BET")
+        for r in sel:
             tag = "VALOR %.2fu" % r[9] if r[6] >= r[7] else "lista" if r[6] >= -.05 else ""
             print(f"{g:7} {r[1]:20} {r[3]:+5d} Pm={r[4]:.1%} Pf={r[5]:.1%} EV={r[6]:+.1%} min={r[8]:>5} {tag:11} {r[10]}")
